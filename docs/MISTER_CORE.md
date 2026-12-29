@@ -223,13 +223,15 @@ RBF's name. To install by hand, copy the RBF to `_Arcade/cores/` as
 
 ## Fitting and timing
 
-Quartus 17.0.2 Lite, seed 1, 21 November 2026: 18,153 of 41,910 ALMs
-(43 %), 112 of 112 DSP blocks, 492,801 block memory bits (9 %). Quartus
+Quartus 17.0.2 Lite, seed 1, 29 December 2026: 18,219 of 41,910 ALMs
+(43 %), 112 of 112 DSP blocks, 503,365 block memory bits (9 %). Quartus
 reports the core clock as 57.22 MHz (period 17.475 ns,
 50 MHz × 103 / 6 / 15). On that clock the worst slacks are setup
-+2.818 ns, hold +0.245 ns, recovery +12.884 ns and removal +2.251 ns; in
-the whole design setup +0.249 ns, hold +0.202 ns, recovery +3.946 ns and
-removal +0.928 ns. No slack is negative.
++4.768 ns, hold +0.246 ns, recovery +14.043 ns and removal +1.570 ns; in
+the whole design setup +1.041 ns, hold +0.203 ns, recovery +4.091 ns and
+removal +1.089 ns. Over all four corners (`quartus_sta --multicorner=on`)
+the smallest are setup +0.672 ns, hold +0.081 ns, recovery +4.091 ns and
+removal +0.451 ns. No slack is negative.
 
 - **DSP blocks.** The fixed-point networks first took 149 DSP blocks, more
   than the chip has. Each product in the shape oscillators and the road
