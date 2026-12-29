@@ -32,11 +32,13 @@ LOG=$ROOT/build/mister_template.log
 mkdir -p "$ROOT/build"
 cd "$PRJ"
 rm -rf db incremental_db output_files
+# quartus_sh --set writes the seed into the .qsf, and Quartus may rewrite the
+# rest: put back the file as it was, edits and all, however the build ends
+cp -p Fonz.qsf "$ROOT/build/Fonz.qsf.before"
+trap 'cp -p "$ROOT/build/Fonz.qsf.before" "$PRJ/Fonz.qsf"' EXIT
 SEED_ARGS=()
 [ -n "$SEED" ] && SEED_ARGS=(--set "SEED=$SEED")
 quartus_sh --flow compile Fonz "${SEED_ARGS[@]}" > "$LOG" 2>&1 || true
-# quartus_sh --set writes the seed into the .qsf; put the tracked file back
-git -C "$ROOT" checkout -- mister/Fonz.qsf 2>/dev/null || true
 grep -q "Full Compilation was successful" "$LOG" || { grep -m 20 "^Error" "$LOG"; echo "FAIL: see $LOG"; exit 1; }
 grep "Worst-case.*slack" "$LOG" || true
 if grep "Worst-case.*slack is -" "$LOG"; then echo "FAIL: negative slack"; exit 1; fi
