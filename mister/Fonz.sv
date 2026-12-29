@@ -104,6 +104,7 @@ localparam CONF_STR = {
 };
 
 wire         forced_scandoubler;
+wire         direct_video;
 wire   [1:0] buttons;
 wire [127:0] status;
 wire  [21:0] gamma_bus;
@@ -127,6 +128,7 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
 	.gamma_bus(gamma_bus),
 
 	.forced_scandoubler(forced_scandoubler),
+	.direct_video(direct_video),
 
 	.buttons(buttons),
 	.status(status),
@@ -180,6 +182,7 @@ fonz_core #(.CLK_HZ(57_220_000)) fonz_core
 	.joystick_lt(joystick_lt_analog_0),
 	.joystick_rt(joystick_rt_analog_0),
 	.status(status),
+	.direct_video(direct_video),
 
 	.ce_out(ce_pix),
 	.grey(grey),
@@ -193,8 +196,9 @@ fonz_core #(.CLK_HZ(57_220_000)) fonz_core
 
 ///////// Video /////////
 
-// 374 active pixels a line in both CRT picture modes (rtl/mister/fonz_crt_out.v)
-arcade_video #(.WIDTH(380), .DW(24)) arcade_video
+// 374 active pixels a line, or 421 with the 3:4 squeeze on Direct Video
+// (rtl/mister/fonz_crt_out.v)
+arcade_video #(.WIDTH(424), .DW(24)) arcade_video
 (
 	.clk_video(clk_sys),
 	.ce_pix(ce_pix),

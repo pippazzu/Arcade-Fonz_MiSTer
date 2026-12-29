@@ -127,7 +127,9 @@ The scaler aspect setting has no effect on direct 15 kHz output, so:
   board pixel rate (7.1525 MHz) and read 16/9 faster (about 12.716 MHz),
   centred, with black on both sides, so a landscape CRT shows a 3:4 portrait
   picture with horizontal lines, like the cabinet. Sync and blanking timing
-  are untouched (15.754 kHz, 60.36 Hz); the delay is one line.
+  are untouched (15.754 kHz, 60.36 Hz); the delay is one line. On Direct
+  Video the pixels are resampled to a whole number of clocks each
+  (docs/MISTER_CORE.md, "Video").
 
 Rotating the picture for a CRT turned on its side would need a frame buffer
 and a frame of lag, and is not planned.

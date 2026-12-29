@@ -103,6 +103,15 @@ the video timing keeps running.
   the template's `arcade_video` with `{grey, grey, grey}` and its output
   pixel enable (7.15 MHz native, 12.7 MHz squeezed, both on the 57.22 MHz
   clock). arcade_video does the scandoubler, HQ2x, scanlines and gamma.
+- On Direct Video, MiSTer tells the scaler the picture's width as pixels
+  times one whole number of samples a pixel. The squeeze's pixels last 4 or
+  5 samples in turn, so it was told 1870 samples for a picture of 1683. With
+  Direct Video on, the squeeze therefore sends 421 pixels of exactly 4
+  samples (1684) in the same place, each the mean of the board pixels under
+  it. The shape on a CRT behind a DAC stays 3:4; single-pixel detail is a
+  little softer. The changed width makes MiSTer measure again by itself, so
+  `new_vmode` is not used. Native, and the squeeze on the analogue output,
+  are untouched.
 - Aspect ratio 3:4 (Original), Full Screen or the two custom ratios from
   the MiSTer ini, on the OSD's Video page. No rotation: the tube stands
   portrait with horizontal lines (docs/VIDEO_TIMING.md).
@@ -273,8 +282,12 @@ vvp -n build/tb_machine +frames=4            # about 2 minutes a frame
   that `fonz_core.v` documents.
 - `python scripts/run_tests.py pots`: the CONF_STR pot page is current.
 
-`mister/Fonz.sv` itself (hps_io, PLL, arcade_video) is only checked by the
-Quartus compile; there is no simulation of the template's `sys/`.
+- `python scripts/test_direct_video.py` (Verilator, under a minute, no ROM):
+  runs `mister/Fonz.sv` with the real hps_io and arcade_video, changes "CRT
+  picture" and compares what MiSTer reads (command 0x23) with the picture on
+  the VGA pins.
+
+The rest of the template's `sys/` is only checked by the Quartus compile.
 
 The PROM hex files the simulations read (`rom/*.hex`) are not in the
 repository: put the `fonz.zip` the MRA names in the repository root and

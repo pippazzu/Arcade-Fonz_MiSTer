@@ -52,6 +52,7 @@ module fonz_core #(
     input  wire [ 7:0] joystick_lt,        // 0..255
     input  wire [ 7:0] joystick_rt,
     input  wire [127:0] status,
+    input  wire        direct_video,       // hps_io: HDMI carries the raw picture
     // To arcade_video
     output wire        ce_out,
     output wire [ 7:0] grey,
@@ -137,6 +138,7 @@ module fonz_core #(
     fonz_crt_out #(.CLK_HZ(CLK_HZ)) u_crt(
         .clk     ( clk         ),
         .squeeze ( status[24]  ),
+        .direct_video ( direct_video ),
         .ce_pix  ( ce_pix      ),
         .grey_in ( grey_board  ),
         .hb_in   ( hb_board    ),

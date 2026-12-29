@@ -30,6 +30,7 @@ module tb_fonz_core;
     reg  [15:0] ana_l = 16'd0, ana_r = 16'd0;
     reg  [ 7:0] lt = 8'd0, rt = 8'd0;
     reg [127:0] status = 128'd0;
+    reg         direct_video = 1'b0;
 
     wire        ce_out, hs, vs, hb, vb, rst;
     wire [ 7:0] grey;
@@ -40,7 +41,7 @@ module tb_fonz_core;
         .ioctl_download(ioctl_download), .ioctl_index(ioctl_index),
         .ioctl_wr(ioctl_wr), .ioctl_addr(ioctl_addr), .ioctl_dout(ioctl_dout),
         .joystick(joystick), .joystick_l_analog(ana_l), .joystick_r_analog(ana_r),
-        .joystick_lt(lt), .joystick_rt(rt), .status(status),
+        .joystick_lt(lt), .joystick_rt(rt), .status(status), .direct_video(direct_video),
         .ce_out(ce_out), .grey(grey), .hs(hs), .vs(vs), .hb(hb), .vb(vb),
         .rumble(rumble), .rst(rst));
 
@@ -115,6 +116,9 @@ module tb_fonz_core;
             status[23] = 1'b1; status[24] = 1'b1; status[27] = 1'b1; #1;
             check(!dut.u_machine.overlay_enable && !dut.u_machine.rumble_enable && dut.u_crt.squeeze,
                   "status 23, 24, 27: overlay off, squeeze, rumble off");
+            check(!dut.u_crt.direct_video, "Direct Video off");
+            direct_video = 1'b1; #1; check(dut.u_crt.direct_video, "Direct Video reaches the CRT stage");
+            direct_video = 1'b0;
             status[26:25] = 2'd1; #1; check(dut.u_machine.stick_sel == 2'd0, "status 26:25 = 1: no stick");
             status[26:25] = 2'd2; #1; check(dut.u_machine.stick_sel == 2'd2, "status 26:25 = 2: right up");
             status[26:25] = 2'd3; #1; check(dut.u_machine.stick_sel == 2'd3, "status 26:25 = 3: right down");
