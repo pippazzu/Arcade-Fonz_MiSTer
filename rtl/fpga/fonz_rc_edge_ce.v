@@ -8,7 +8,7 @@
 // the board) and FALL_CLK for a falling one (~189 ns), rounded to whole
 // clk_sys: at 48 MHz 4 and 9 (83 and 188 ns), at the core's 57.22 MHz 4 and
 // 11 (70 and 192 ns). The clock comes from the FONZ_CLK_SYS_HZ macro
-// (default 48 MHz, the equivalence bench); mister/files.qip defines it
+// (default 48 MHz, the equivalence bench); files.qip defines it
 // for the core. A drive that turns back before its delay is up is
 // dropped, as the RC absorbs a short glitch. The real node keeps a partial
 // charge after such a glitch; this counter starts again from zero.

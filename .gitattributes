@@ -1,6 +1,8 @@
 * text=auto eol=lf
+*.bat text eol=crlf
+*.rbf binary
 *.png binary
 *.pdf binary
 *.zip binary
 *.mp4 binary
-mister/sys/** -text
+sys/** -text

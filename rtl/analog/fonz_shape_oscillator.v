@@ -94,7 +94,7 @@ module fonz_shape_oscillator #(
     reg sync_gate = 1'b1, sync_tr2 = 1'b1, sync_clr = 1'b0;
     // Inputs are taken once a tick, so everything the network reads changes
     // only at the tick, and the 1 us step may take several clocks to settle
-    // (multicycle paths in mister/analog_multicycle.sdc).
+    // (multicycle paths in analog_multicycle.sdc).
     always @(posedge clk) if (tick) begin
         sync_gate <= gate_oc;
         sync_tr2  <= tr2_base_oc;

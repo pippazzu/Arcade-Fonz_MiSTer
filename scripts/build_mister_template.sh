@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Full MiSTer compile of the Template_MiSTer core (mister/Fonz.qpf) with a
+# Full MiSTer compile of the Template_MiSTer core (Arcade-Fonz.qpf) with a
 # local Quartus 17.0 (Lite is enough), the version MiSTer's template is made
 # for. No patching: the project compiles in place, reading the
-# trace from rtl/ (mister/files.qip). Opening mister/Fonz.qpf in the Quartus
+# trace from rtl/ (files.qip). Opening Arcade-Fonz.qpf in the Quartus
 # GUI and pressing Compile gives the same RBF.
 #
-# Checks first that files.qip is current and that mister/sys/ is the pinned
+# Checks first that files.qip is current and that sys/ is the pinned
 # template (scripts/template_project.py --check), compiles, and fails on a
 # failed compile or any negative slack. Writes
-# build/release/YYYYMMDD/Fonz_YYYYMMDD.rbf.
+# build/release/YYYYMMDD/Arcade-Fonz_YYYYMMDD.rbf.
 #
 # Runs in Git Bash on Windows or bash on Linux.
 # Usage: bash scripts/build_mister_template.sh
@@ -27,23 +27,23 @@ command -v quartus_sh >/dev/null || { echo "quartus_sh not found (set QUARTUS_BI
 
 "$PY" "$ROOT/scripts/template_project.py" --check
 
-PRJ=$ROOT/mister
+PRJ=$ROOT
 LOG=$ROOT/build/mister_template.log
 mkdir -p "$ROOT/build"
 cd "$PRJ"
 rm -rf db incremental_db output_files
 # quartus_sh --set writes the seed into the .qsf, and Quartus may rewrite the
 # rest: put back the file as it was, edits and all, however the build ends
-cp -p Fonz.qsf "$ROOT/build/Fonz.qsf.before"
-trap 'cp -p "$ROOT/build/Fonz.qsf.before" "$PRJ/Fonz.qsf"' EXIT
+cp -p Arcade-Fonz.qsf "$ROOT/build/Arcade-Fonz.qsf.before"
+trap 'cp -p "$ROOT/build/Arcade-Fonz.qsf.before" "$PRJ/Arcade-Fonz.qsf"' EXIT
 SEED_ARGS=()
 [ -n "$SEED" ] && SEED_ARGS=(--set "SEED=$SEED")
-quartus_sh --flow compile Fonz "${SEED_ARGS[@]}" > "$LOG" 2>&1 || true
+quartus_sh --flow compile Arcade-Fonz "${SEED_ARGS[@]}" > "$LOG" 2>&1 || true
 grep -q "Full Compilation was successful" "$LOG" || { grep -m 20 "^Error" "$LOG"; echo "FAIL: see $LOG"; exit 1; }
 grep "Worst-case.*slack" "$LOG" || true
 if grep "Worst-case.*slack is -" "$LOG"; then echo "FAIL: negative slack"; exit 1; fi
 STAMP=$(date +%Y%m%d)
 OUT=$ROOT/build/release/$STAMP
 mkdir -p "$OUT"
-cp output_files/Fonz.rbf "$OUT/Fonz_$STAMP.rbf"
-echo "PASS: $OUT/Fonz_$STAMP.rbf"
+cp output_files/Arcade-Fonz.rbf "$OUT/Arcade-Fonz_$STAMP.rbf"
+echo "PASS: $OUT/Arcade-Fonz_$STAMP.rbf"

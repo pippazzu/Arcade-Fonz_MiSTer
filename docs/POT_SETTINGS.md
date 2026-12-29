@@ -11,7 +11,7 @@ effect at once, without a reset; the analogue networks then settle
 from where they were, as a real pot turned on a running board would.
 
 The settings live in status[103:64] of hps_io's 128-bit status word;
-`mister/Fonz.sv` passes them to the core, and its CONF_STR carries the
+`Arcade-Fonz.sv` passes them to the core, and its CONF_STR carries the
 page, written by the same script.
 
 | Pot | Status bits | Sets | Settings, in OSD order | Model |

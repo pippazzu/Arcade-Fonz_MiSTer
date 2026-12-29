@@ -40,7 +40,7 @@
 // Voltages are in 1/256 uV. Each term is a constant multiply by a 12-bit
 // coefficient, done in logic (the FPGA's DSP blocks are all taken). One
 // step a microsecond; inputs are taken at the tick, so a step may take
-// several clocks (multicycle paths in mister/analog_multicycle.sdc).
+// several clocks (multicycle paths in analog_multicycle.sdc).
 //
 // Pots. VR3, VR4 and VR5 are OSD settings (scripts/pot_settings.py, code 0
 // the factory setting), taken at the tick. Their three terms multiply by a

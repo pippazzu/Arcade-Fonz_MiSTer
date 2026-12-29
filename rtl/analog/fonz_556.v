@@ -80,7 +80,7 @@ module fonz_556_half #(
     // The capacitor follows the output as it was at the last tick (one tick,
     // 10 us, behind the comparators), so a step reads only registers that
     // change at the tick and may take several clocks to settle (multicycle
-    // paths in mister/analog_multicycle.sdc).
+    // paths in analog_multicycle.sdc).
     wire disch     = ~q;
 
     wire signed [32:0] diff = disch ? -$signed({1'b0, v}) : $signed({1'b0, VCC - v});

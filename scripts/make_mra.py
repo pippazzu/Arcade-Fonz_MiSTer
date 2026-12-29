@@ -6,7 +6,7 @@ rtl/fonz_prom_load.v and the BASE parameters in rtl/fonz_upper_shape.v
 and rtl/fonz_lower_shape.v. Bytes are sent exactly as dumped: Q1 in bit 0,
 Q4 in bit 3. The Q4..Q1 -> C0..C3 reversal is done in the multiplexer RTL.
 
-    python scripts/make_mra.py            write mra/The Fonz.mra
+    python scripts/make_mra.py            write releases/Fonz.mra
     python scripts/make_mra.py --check    fail if the checked-in MRA differs
     python scripts/make_mra.py --bin FILE also write the assembled download
 """
@@ -24,7 +24,7 @@ from extract_proms import PROMS  # noqa: E402  (sizes and SHA-1 of each dump)
 ZIP = 'fonz.zip'
 SETNAME = 'fonz'
 RBF = 'Fonz'
-MRA = ROOT / 'mra' / 'The Fonz.mra'
+MRA = ROOT / 'releases' / 'Fonz.mra'
 
 # (dump name, board position, download offset)
 LAYOUT = [
@@ -81,7 +81,7 @@ def render(dumps):
         lines.append(f'        <part name="{name}" crc="{crc:08x}"/>')
     lines += ['    </rom>']
     # Button names for MiSTer's joystick menu, in the core's input-bit order
-    # (the J1 line of mister/Fonz.sv): button 1 (bit 4) is the full-throttle button, button 2
+    # (the J1 line of Arcade-Fonz.sv): button 1 (bit 4) is the full-throttle button, button 2
     # (bit 5) is unused, then Start (bit 6) and Coin (bit 7). Without this
     # element MiSTer lists the inputs as A, B, X, Y. The default pad buttons
     # follow the named inputs only. R2 is the variable throttle on its own path (joytrig), so it is
@@ -90,7 +90,7 @@ def render(dumps):
         '    <buttons names="Accelerate,-,Start,Coin" default="A,Start,Select" count="1"/>',
     ]
     # No <switches>: the board has no DIP switches, and the core's options
-    # are in the OSD (CONF_STR in mister/Fonz.sv).
+    # are in the OSD (CONF_STR in Arcade-Fonz.sv).
     lines += ['</misterromdescription>', '']
     return '\n'.join(lines)
 

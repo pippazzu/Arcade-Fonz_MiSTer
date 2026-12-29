@@ -166,7 +166,7 @@ Hook-up in the core:
 - The option is the OSD entry "Rumble on crash" (`status` bit 27, 0 = on,
   so it is on by default). `rtl/mister/fonz_core.v` passes it to
   `rumble_enable`.
-- The rumble word goes to `hps_io`'s `joystick_0_rumble` in `mister/Fonz.sv`,
+- The rumble word goes to `hps_io`'s `joystick_0_rumble` in `Arcade-Fonz.sv`,
   which Main_MiSTer reads with command 0x003F.
 
 `tests/tb_rumble.v` drives the traced IC96 divider with a time-scaled 60 Hz
@@ -225,7 +225,7 @@ vvp build/inputs_tb
 MiSTer names the inputs from the MRA's `<buttons>` element
 (`scripts/make_mra.py`): Accelerate (button 1), Start and Coin, with
 button 2 unnamed because nothing reads it, in the bit order of the J1
-line in `mister/Fonz.sv`. There is no Pause: the board cannot stop. An MRA without that element makes
+line in `Arcade-Fonz.sv`. There is no Pause: the board cannot stop. An MRA without that element makes
 MiSTer list the inputs as A, B, X, Y (seen on a MiSTer, 12 November
 2026). The default pad buttons are A for Accelerate, Start and Select for
 Coin.

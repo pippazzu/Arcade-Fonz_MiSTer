@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The Fonz (Sega, 1976): the core for MiSTer-devel's
-// Template_MiSTer framework (mister/Fonz.sv). Not original circuitry.
+// Template_MiSTer framework (Arcade-Fonz.sv). Not original circuitry.
 //
-// Fonz.sv keeps only the framework parts (hps_io, the PLL, arcade_video);
+// Arcade-Fonz.sv keeps only the framework parts (hps_io, the PLL, arcade_video);
 // everything between them and the machine is here, so it can be simulated
 // without the framework (tests/tb_fonz_core.v):
 //
@@ -13,15 +13,15 @@
 //   machine keeps its pixel enable running during rst (docs/MISTER_CORE.md,
 //   "Reset"); sync comes back within a line or two of the release
 //   (tests/tb_fonz_core.v).
-// - PROM download. The MRA (mra/The Fonz.mra) sends the four shape PROMs as
+// - PROM download. The MRA (releases/Fonz.mra) sends the four shape PROMs as
 //   ioctl index 0, one nibble a byte at 0x000-0x5ff;
 //   fonz_prom_load_fpga turns it into the board's prom_load bus.
 // - Inputs. joystick is hps_io's joystick_0, active high, in the button
-//   order of the MRA's <buttons> and the J1 line of Fonz.sv's CONF_STR:
+//   order of the MRA's <buttons> and the J1 line of Arcade-Fonz.sv's CONF_STR:
 //   bit 0 right, 1 left, 2 down, 3 up, 4 Accelerate (full throttle),
 //   5 unused, 6 Start, 7 Coin. Start and Coin both insert a coin: the
 //   cabinet has no start button.
-// - Options, from hps_io's status word (CONF_STR in Fonz.sv), 0 the
+// - Options, from hps_io's status word (CONF_STR in Arcade-Fonz.sv), 0 the
 //   default for each:
 //     bit 23     score and time overlay: 0 on, 1 off
 //     bit 24     CRT picture: 0 native, 1 the 3:4 squeeze

@@ -4,7 +4,7 @@ The core is built on MiSTer-devel's
 [Template_MiSTer](https://github.com/MiSTer-devel/Template_MiSTer). The
 traced board and everything around it sits in
 `rtl/mister/fonz_machine_fpga.v`; `rtl/mister/fonz_core.v` joins it to the
-template's `emu` module in `mister/Fonz.sv`.
+template's `emu` module in `Arcade-Fonz.sv`.
 
 | Part | Module | Notes |
 |---|---|---|
@@ -26,17 +26,17 @@ models stay as references: `fonz_road_timing_ref.v`,
 
 | Path | What it is |
 |---|---|
-| `mister/sys/` | Template_MiSTer's `sys/` folder at the commit in `TEMPLATE_REVISION` (811fc6e, 28 December 2026), byte for byte. Never edit it. |
-| `mister/TEMPLATE_SYS.txt` | `git ls-tree -r` of that commit's `sys/`, which the check compares against |
-| `mister/Fonz.sv` | The `emu` module: hps_io (OSD, controls, ROM download, rumble), the PLL, arcade_video |
+| `sys/` | Template_MiSTer's `sys/` folder at the commit in `TEMPLATE_REVISION` (811fc6e, 28 December 2026), byte for byte. Never edit it. |
+| `TEMPLATE_SYS.txt` | `git ls-tree -r` of that commit's `sys/`, which the check compares against |
+| `Arcade-Fonz.sv` | The `emu` module: hps_io (OSD, controls, ROM download, rumble), the PLL, arcade_video |
 | `rtl/mister/fonz_core.v` | Everything between the framework and the machine: reset, PROM download, inputs, options, CRT line buffer. Simulated by `tests/tb_fonz_core.v` |
-| `mister/rtl/pll*` | The template's PLL with its output set to 57.222222 MHz (the only change) |
-| `mister/files.qip` | The source list, written by `scripts/template_project.py`; paths point into `rtl/`, nothing is copied |
-| `mister/Fonz.qsf`, `Fonz.qpf`, `Fonz.srf` | The template's project files, renamed |
-| `mister/Fonz.sdc` | The template's clock lines |
-| `mister/analog_multicycle.sdc` | The analogue models' multicycle paths (see "Fitting and timing") |
+| `rtl/pll*` | The template's PLL with its output set to 57.222222 MHz (the only change) |
+| `files.qip` | The source list, written by `scripts/template_project.py`; paths point into `rtl/`, nothing is copied |
+| `Arcade-Fonz.qsf`, `Arcade-Fonz.qpf`, `Arcade-Fonz.srf` | The template's project files, renamed |
+| `Arcade-Fonz.sdc` | The template's clock lines |
+| `analog_multicycle.sdc` | The analogue models' multicycle paths (see "Fitting and timing") |
 
-`.gitattributes` marks `mister/sys/**` as `-text`, because upstream stores
+`.gitattributes` marks `sys/**` as `-text`, because upstream stores
 some of those files with CRLF and git would otherwise rewrite them.
 
 ## Clock
@@ -78,7 +78,7 @@ moves down a line and back once in each 16, which is the period of IC28
 The 60 Hz mains sense, the throttle's 1 ms step and the contact timers
 still run freely.
 
-`FONZ_CLK_SYS_HZ` (set in `mister/files.qip`) sets the edge-node delays
+`FONZ_CLK_SYS_HZ` (set in `files.qip`) sets the edge-node delays
 (`fonz_rc_edge_ce`) for that clock: 4 and 11 clocks, 70 and 192 ns,
 against 77 and 189 ns on the board.
 
@@ -151,7 +151,7 @@ Accelerate, Start and Coin.
 | main | Rumble on crash | 27 |
 | main | Reset and close OSD | 0 |
 
-The "Board adjustments" page in `mister/Fonz.sv`'s CONF_STR is written by
+The "Board adjustments" page in `Arcade-Fonz.sv`'s CONF_STR is written by
 `scripts/pot_settings.py` between its markers; `--check` fails when it is
 stale.
 
@@ -208,15 +208,18 @@ really takes over, so the width is continuous.
 bash scripts/build_mister_template.sh      # Git Bash; SEED=n for another fitter seed
 ```
 
-It checks the file list and `mister/sys/` (`scripts/template_project.py
---check`), compiles `mister/Fonz.qpf` with Quartus 17.0
+It checks the file list and `sys/` (`scripts/template_project.py
+--check`), compiles `Arcade-Fonz.qpf` with Quartus 17.0
 (`C:/intelFPGA_lite/17.0` by default, `QUARTUS_BIN` to change), fails on a
 failed compile or any negative slack, and writes
-`build/release/YYYYMMDD/Fonz_YYYYMMDD.rbf`. The log is
-`build/mister_template.log`. Opening `mister/Fonz.qpf` in the Quartus GUI
+`build/release/YYYYMMDD/Arcade-Fonz_YYYYMMDD.rbf`. The log is
+`build/mister_template.log`. Opening `Arcade-Fonz.qpf` in the Quartus GUI
 and pressing Compile gives the same RBF, without the slack check.
 
-Copy the RBF to `_Arcade/cores/` and the MRA to `_Arcade/`.
+`releases/` holds the published builds and the one MRA, `Fonz.mra`, under
+the names MiSTer's installer expects. The installer drops `Arcade-` from the
+RBF's name. To install by hand, copy the RBF to `_Arcade/cores/` as
+`Fonz_YYYYMMDD.rbf` and the MRA to `_Arcade/`.
 
 ## Fitting and timing
 
@@ -237,7 +240,7 @@ removal +0.928 ns. No slack is negative.
 - **Slow paths.** The networks step once a microsecond (road, shape
   oscillators) or every 10 µs (556s), but a step is a chain of multiplies
   and adds that does not fit in one 17.5 ns clock. They read only their own
-  state and inputs held at the tick, so `mister/analog_multicycle.sdc`
+  state and inputs held at the tick, so `analog_multicycle.sdc`
   gives those paths four clocks. Holding the inputs puts the road and shape
   networks one microsecond behind their references; it shows only in the
   blanked lines 0..15, while TR2 tops the capacitors up. The 556 capacitor
@@ -253,9 +256,9 @@ Check Template_MiSTer out at the new commit, write that commit to
 python scripts/template_project.py --sync PATH/TO/Template_MiSTer
 ```
 
-which replaces `mister/sys/` with the committed bytes of that commit and
-rewrites `mister/TEMPLATE_SYS.txt`. Then compare `Template.sv` with
-`mister/Fonz.sv` for port changes, build, and check timing.
+which replaces `sys/` with the committed bytes of that commit and
+rewrites `TEMPLATE_SYS.txt`. Then compare `Template.sv` with
+`Arcade-Fonz.sv` for port changes, build, and check timing.
 
 ## Checks
 
@@ -271,7 +274,7 @@ vvp -n build/tb_machine +frames=4            # about 2 minutes a frame
 `build/frames/machine_NNN.pgm`.
 
 - `python scripts/run_tests.py template`: files.qip is current, and every
-  file in `mister/sys/` has the git blob hash of the pinned commit, with
+  file in `sys/` has the git blob hash of the pinned commit, with
   nothing missing or added.
 - `python scripts/run_tests.py fonz_core`: `tests/tb_fonz_core.v` downloads
   the four PROMs through `fonz_core` and compares all 1,536 locations, checks
@@ -283,7 +286,7 @@ vvp -n build/tb_machine +frames=4            # about 2 minutes a frame
 - `python scripts/run_tests.py pots`: the CONF_STR pot page is current.
 
 - `python scripts/test_direct_video.py` (Verilator, under a minute, no ROM):
-  runs `mister/Fonz.sv` with the real hps_io and arcade_video, changes "CRT
+  runs `Arcade-Fonz.sv` with the real hps_io and arcade_video, changes "CRT
   picture" and compares what MiSTer reads (command 0x23) with the picture on
   the VGA pins.
 

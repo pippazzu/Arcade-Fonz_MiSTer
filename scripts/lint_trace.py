@@ -11,7 +11,8 @@ sys.path.insert(0, str(ROOT / 'tools' / 'python'))
 
 def main():
     import pyslang
-    files = sorted((ROOT / 'rtl').rglob('*.v'))
+    # not rtl/pll*, the template's PLL: it needs Altera's own models
+    files = sorted(p for p in (ROOT / 'rtl').rglob('*.v') if not p.name.startswith('pll'))
     # rtl/analog holds the shared .vh tables (the pot settings among them),
     # which files in other folders include too; Quartus searches rtl/analog for them.
     pp = pyslang.parsing.PreprocessorOptions()

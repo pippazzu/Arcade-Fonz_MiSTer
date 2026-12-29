@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// The core as sys_top sees it: emu (mister/Fonz.sv) with the real hps_io and
+// The core as sys_top sees it: emu (Arcade-Fonz.sv) with the real hps_io and
 // arcade_video of sys/, for vl_shell.cpp. Only the PLL is replaced.
 // Simulation only; run by scripts/test_direct_video.py.
 module pll(input refclk, input rst, output outclk_0);

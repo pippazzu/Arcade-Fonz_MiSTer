@@ -3,7 +3,7 @@
 
 Each pot in POTS gets an OSD entry on the "Board adjustments" page and a
 field in the MiSTer status word above bit 63 (status[103:64], read from
-hps_io in mister/Fonz.sv). Code 0 of each field is the factory setting,
+hps_io in Arcade-Fonz.sv). Code 0 of each field is the factory setting,
 listed first and marked "(default)", so a fresh core or a reset of the OSD
 settings (fields at 0) runs the board as the manual sets it. Codes 1.. are the other
 settings in ascending order.
@@ -14,7 +14,7 @@ settings in ascending order.
 Outputs:
   rtl/analog/fonz_pot_settings.vh  code -> setting functions and the
                                      field positions, for the models
-  mister/Fonz.sv                     the page in the core's CONF_STR,
+  Arcade-Fonz.sv                     the page in the core's CONF_STR,
                                      between the "pot_settings.py" markers
   docs/POT_SETTINGS.md               the table for people
 
@@ -34,7 +34,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 VH = ROOT / 'rtl' / 'analog' / 'fonz_pot_settings.vh'
 DOC = ROOT / 'docs' / 'POT_SETTINGS.md'
-SV = ROOT / 'mister' / 'Fonz.sv'
+SV = ROOT / 'Arcade-Fonz.sv'
 STATUS_BASE = 64          # first status bit of the pot fields
 STATUS_BITS = 40          # width of the pot word, status[103:64]
 PAGE = 2                  # OSD page (P1 is the Video page)
@@ -208,7 +208,7 @@ def osd_string():
 
 
 def render_sv(text):
-    """The pot page as CONF_STR lines of mister/Fonz.sv, one entry a line."""
+    """The pot page as CONF_STR lines of Arcade-Fonz.sv, one entry a line."""
     entries = osd_string().rstrip(';').split(';')
     block = ''.join(f'\t"{e};",\n' for e in entries)
     if SV_BEGIN not in text or SV_END not in text:
@@ -233,7 +233,7 @@ def render_doc():
         'from where they were, as a real pot turned on a running board would.',
         '',
         "The settings live in status[103:64] of hps_io's 128-bit status word;",
-        '`mister/Fonz.sv` passes them to the core, and its CONF_STR carries the',
+        '`Arcade-Fonz.sv` passes them to the core, and its CONF_STR carries the',
         'page, written by the same script.',
         '',
         '| Pot | Status bits | Sets | Settings, in OSD order | Model |',

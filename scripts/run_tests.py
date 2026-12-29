@@ -6,7 +6,7 @@
 
 Steps, in order:
   lint          scripts/lint_trace.py (pyslang parse and elaboration)
-  mra           tests/test_prom_load.py: mra/The Fonz.mra matches scripts/make_mra.py
+  mra           tests/test_prom_load.py: releases/Fonz.mra matches scripts/make_mra.py
   ic_count      scripts/ic_count.py --check: the IC-type count in
                 rtl/fonz_board.v matches its chip list
   net_names     scripts/check_net_names.py --check: every wire name uses real
@@ -14,9 +14,9 @@ Steps, in order:
                 each wire has one name in rtl/, sim/, tests/ and tb/
   fpga          scripts/make_fpga_board.py --check: rtl/fpga/ matches rtl/
   pots          scripts/pot_settings.py --check: the pot table, the CONF_STR
-                in mister/Fonz.sv and docs/POT_SETTINGS.md agree
-  template      scripts/template_project.py --check: mister/files.qip is
-                current, and mister/sys/ is Template_MiSTer
+                in Arcade-Fonz.sv and docs/POT_SETTINGS.md agree
+  template      scripts/template_project.py --check: files.qip is
+                current, and sys/ is Template_MiSTer
                 at TEMPLATE_REVISION, unchanged
   tb_<name>     every tests/tb_*.v unit test bench, with Icarus Verilog
   raster        tests/tb_raster.v: 454 pixel clocks a line, 261 lines a frame
@@ -76,7 +76,8 @@ def run(command, log):
 
 
 def rtl_sources():
-    return sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'rtl').rglob('*.v'))
+    return sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'rtl').rglob('*.v')
+                  if not p.name.startswith('pll'))    # Altera's PLL, not simulated
 
 
 def include_dirs():

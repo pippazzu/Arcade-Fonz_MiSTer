@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The Template_MiSTer core wrapper (rtl/mister/fonz_core.v) driven the way
-// mister/Fonz.sv drives it from hps_io. Checks
+// Arcade-Fonz.sv drives it from hps_io. Checks
 //   - the ROM download holds rst, and every board PROM ends up holding its
 //     dump (each PROM is cleared first, so nothing comes from $readmemh);
 //     bytes past 0x5ff, on another index or outside a download change nothing;

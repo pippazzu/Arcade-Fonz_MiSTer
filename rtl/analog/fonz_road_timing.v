@@ -118,7 +118,7 @@ module fonz_road_timing #(
     wire [25:0] K6A_G = k6a_g_tab[vr6_s*26 +: 26];
     // Inputs are taken once a tick, so everything the networks read changes
     // only at the tick, and a step may take several clocks to settle
-    // (multicycle paths in mister/analog_multicycle.sdc).
+    // (multicycle paths in analog_multicycle.sdc).
     always @(posedge clk) if (tick) begin
         s_on    <= IC3_pin5;
         tr7_rel <= IC100_pin6;
