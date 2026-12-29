@@ -26,7 +26,7 @@ models stay as references: `fonz_road_timing_ref.v`,
 
 | Path | What it is |
 |---|---|
-| `mister/sys/` | Template_MiSTer's `sys/` folder at the commit in `TEMPLATE_REVISION` (e901a9f, 3 November 2026), byte for byte. Never edit it. |
+| `mister/sys/` | Template_MiSTer's `sys/` folder at the commit in `TEMPLATE_REVISION` (811fc6e, 28 December 2026), byte for byte. Never edit it. |
 | `mister/TEMPLATE_SYS.txt` | `git ls-tree -r` of that commit's `sys/`, which the check compares against |
 | `mister/Fonz.sv` | The `emu` module: hps_io (OSD, controls, ROM download, rumble), the PLL, arcade_video |
 | `rtl/mister/fonz_core.v` | Everything between the framework and the machine: reset, PROM download, inputs, options, CRT line buffer. Simulated by `tests/tb_fonz_core.v` |
